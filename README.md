@@ -1,151 +1,28 @@
-# Social-to-lead-agent
-🤖 Conversational AI agent that detects user intent, answers product queries via RAG, and captures high-intent leads. Built with Python, Groq (LLaMA 3.1), and a custom state machine. | ServiceHive ML Intern Assignment
+# AutoStream — Social-to-Lead Agentic Workflow
 
-# 🎬 AutoStream — Social-to-Lead Agentic Workflow
-
-> A conversational AI agent that qualifies leads from product conversations — built for the ServiceHive × Inflx ML Intern Assignment.
+A conversational AI agent that qualifies leads from social media conversations by detecting user intent, answering product questions via RAG, and capturing high-intent leads through a structured multi-turn flow.
 
 ---
 
-## 🚀 Demo
+## Quick Start
 
-```
-🤖 AutoStream Assistant
-==================================================
-
-Agent: Hey there! 👋 Welcome to AutoStream!
-       I can help you with Pricing, Features & Policies.
-
-You:   What are your pricing plans?
-Agent: We have two plans — Basic ($29/mo) and Pro ($79/mo)...
-
-You:   I want to sign up for the Pro plan!
-Agent: Awesome! 🚀 Let's get you set up. First — what's your name?
-
-You:   Samar
-Agent: Nice to meet you, Samar! What's your email address?
-
-You:   samar@gmail.com
-Agent: Got it! Which platform do you primarily create for?
-
-You:   YouTube
-
-===============================================
-      ✅  LEAD CAPTURED SUCCESSFULLY
-===============================================
-  Name      : Samar
-  Email     : samar@gmail.com
-  Platform  : Youtube
-  Timestamp : 2026-04-23 14:30:00
-===============================================
-  📬 Welcome email queued
-  📊 Added to CRM pipeline
-===============================================
-```
-
----
-
-## 🧠 Architecture
-
-```
-User Input
-    │
-    ▼
-Intent Detection (Groq LLaMA)
-    │
-    ├── greeting    ──► Friendly welcome response
-    │
-    ├── inquiry     ──► RAG Pipeline
-    │                       │
-    │                  knowledge_base.txt
-    │                       │
-    │                  LLaMA via Groq API
-    │                       │
-    │                  Grounded Answer
-    │
-    └── high_intent ──► Lead Collection Flow
-                            │
-                       Ask Name → Ask Email → Ask Platform
-                            │
-                       Validate each field
-                            │
-                       mock_lead_capture() ✅
-```
-
-### How it works
-
-**Intent Detection** (`intent.py`) — Every user message is classified into one of three categories using a constrained LLM call (`max_tokens=10`). This keeps classification fast, cheap, and accurate.
-
-**RAG Pipeline** (`rag.py`) — Product questions are answered by injecting `knowledge_base.txt` into the LLM's context. The agent only answers from the knowledge base — it never hallucinates pricing or policies.
-
-**State Management** (`memory.py`) — An `AgentMemory` dataclass tracks the full conversation history and a `LeadStage` enum drives the lead-collection flow. This prevents premature tool triggering.
-
-**Tool Execution** (`tools.py`) — `mock_lead_capture()` fires **only** after all three fields (name, email, platform) are validated and collected. Each field has its own validation (email regex, non-empty checks).
-
----
-
-## 📁 Project Structure
-
-```
-social-to-lead-agent/
-│
-├── main.py             # Agent orchestrator + CLI loop
-├── intent.py           # LLM-based intent classification
-├── rag.py              # RAG pipeline for product Q&A
-├── memory.py           # Conversation state + LeadStage enum
-├── tools.py            # Lead capture tool + field validation
-├── config.py           # API key + model config
-├── knowledge_base.txt  # AutoStream product knowledge
-└── requirements.txt    # Dependencies (just: groq)
-```
-
----
-
-## ⚙️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Language | Python 3.9+ |
-| LLM Provider | [Groq](https://console.groq.com/) (Free) |
-| Model | LLaMA 3.1 8B Instant |
-| Intent Detection | Constrained LLM prompt |
-| Knowledge Retrieval | Full-context RAG |
-| State Management | Python dataclass + Enum |
-| Lead Tool | Mock CRM function |
-
----
-
-## 🛠️ How to Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/social-to-lead-agent.git
-cd social-to-lead-agent
-```
-
-### 2. Install dependencies
+### 1. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Get a free Groq API key
+### 2. Set your API key
 
-- Go to [console.groq.com](https://console.groq.com/)
-- Sign up (no credit card needed)
-- Click **API Keys** → **Create API Key**
-- Copy the key (starts with `gsk_...`)
-
-### 4. Add your API key
-
-Open `config.py` and replace the placeholder:
+Open `config.py` and replace the placeholder with your **free** Groq API key:
 
 ```python
-GROQ_API_KEY = "gsk_your_key_here"
+GROQ_API_KEY = "gsk_..."
 ```
 
-### 5. Run the agent
+Get a free key (no credit card) at [console.groq.com](https://console.groq.com/) → API Keys → Create API Key.
+
+### 3. Run the agent
 
 ```bash
 python main.py
@@ -153,24 +30,75 @@ python main.py
 
 ---
 
-## 📦 Requirements
+## Example Conversation
 
 ```
-groq>=0.9.0
-```
+Agent: Hey there! 👋 Welcome to AutoStream! ...
 
-That's it — no LangChain, no heavy dependencies. Just the Groq SDK.
+You: Hi! What are your pricing plans?
+Agent: Great question! AutoStream offers two plans:
+  • Basic Plan ($29/month): 10 videos/month, 720p ...
+  • Pro Plan ($79/month): Unlimited videos, 4K, AI captions ...
+
+You: I want to sign up for the Pro plan for my YouTube channel
+Agent: That's awesome! 🚀 Let's get you set up. First — what's your name?
+
+You: Alex Johnson
+Agent: Nice to meet you, Alex! What's your email address?
+
+You: alex@gmail.com
+Agent: Got it! Which platform do you primarily create for?
+
+You: YouTube
+
+========= ✅ LEAD CAPTURED SUCCESSFULLY =========
+  Name      : Alex Johnson
+  Email     : alex@gmail.com
+  Platform  : Youtube
+  Timestamp : 2026-04-23 14:30:00
+=================================================
+```
 
 ---
 
-## 💬 WhatsApp Integration via Webhooks
+## Architecture (~250 words)
+
+The agent is built as a lightweight state-machine orchestrator in pure Python, using **Groq's free API** with **LLaMA3-8b** as the LLM backbone. I chose Groq over other providers because it offers genuinely free inference with extremely low latency (~200ms), making it ideal for real-time conversational agents.
+
+**Intent Detection** (`intent.py`): Every user message is classified into one of three buckets — `greeting`, `inquiry`, or `high_intent` — using a constrained LLM call with `max_tokens=10`. This keeps intent detection fast and cheap. A sanitization layer normalizes the LLM output to handle any edge cases.
+
+**RAG Pipeline** (`rag.py`): Product questions are answered by injecting the full `knowledge_base.txt` into the LLM's system prompt alongside the user's query. The knowledge base is a structured markdown file covering pricing, features, and policies. For production scale, this would be replaced with chunked embeddings stored in FAISS or Chroma, retrieved via cosine similarity — but for this knowledge base size, full-context RAG is both faster and more accurate.
+
+**State Management** (`memory.py`): An `AgentMemory` dataclass holds the full conversation history (for multi-turn context) and a `LeadStage` enum that drives the lead-collection flow. The enum prevents premature tool triggering — `mock_lead_capture()` is called **only** when `LeadStage.COMPLETE` is reached after all three fields are validated.
+
+**Tool Execution** (`tools.py`): Field-level validation (email regex, non-empty checks) runs before any value is stored. The mock CRM function is ready to be swapped for a real HubSpot/Salesforce API call.
+
+---
+
+## File Structure
+
+```
+social-to-lead-agent/
+├── main.py            # Agent orchestrator + conversation loop
+├── intent.py          # LLM-based intent classification
+├── rag.py             # RAG pipeline for product Q&A
+├── memory.py          # Conversation state + lead-stage tracking
+├── tools.py           # Lead capture tool + field validation
+├── config.py          # API keys + model config
+├── knowledge_base.txt # AutoStream product knowledge
+└── requirements.txt   # Python dependencies (just: groq)
+```
+
+---
+
+## WhatsApp Integration via Webhooks
 
 To deploy this agent on WhatsApp:
 
-### Step 1 — Set up Twilio WhatsApp Sandbox
-Register at [twilio.com](https://twilio.com) → Activate WhatsApp Sandbox → Get a Twilio number.
+### 1. Set up Twilio WhatsApp Sandbox
+Register at [twilio.com](https://twilio.com) and activate the WhatsApp Sandbox.
 
-### Step 2 — Create a Flask webhook
+### 2. Build a webhook endpoint
 
 ```python
 from flask import Flask, request
@@ -183,7 +111,7 @@ sessions = {}  # Use Redis in production
 
 @app.route("/whatsapp", methods=["POST"])
 def whatsapp_webhook():
-    sender = request.form.get("From")        # e.g. "whatsapp:+91XXXXXXXXXX"
+    sender = request.form.get("From")
     message = request.form.get("Body", "").strip()
 
     if sender not in sessions:
@@ -194,45 +122,32 @@ def whatsapp_webhook():
     resp = MessagingResponse()
     resp.message(reply)
     return str(resp)
-
-if __name__ == "__main__":
-    app.run(port=5000)
 ```
 
-### Step 3 — Expose locally with ngrok
+### 3. Test locally with ngrok
 
 ```bash
 pip install flask twilio
 ngrok http 5000
-# Paste the ngrok URL into Twilio's webhook settings:
-# https://xxxx.ngrok.io/whatsapp
+# Set ngrok URL as Twilio webhook: https://xxxx.ngrok.io/whatsapp
+python app.py
 ```
 
-### Step 4 — Production deployment
-
-| What | How |
-|---|---|
-| Host the app | Railway / Render (free tier) |
-| Store sessions | Redis (not in-memory) |
-| Store leads | PostgreSQL or HubSpot CRM API |
-| Scale | Add rate limiting via `flask-limiter` |
+### 4. Production deployment
+- Deploy to **Railway** or **Render** (both free tiers available)
+- Store sessions in **Redis** for persistence
+- Store leads in **PostgreSQL** or push to **HubSpot CRM**
 
 ---
 
-## 📋 Assignment Checklist
+## Tech Stack
 
-| Requirement | Status |
+| Component | Technology |
 |---|---|
-| Intent Detection (greeting / inquiry / high_intent) | ✅ |
-| RAG-powered product Q&A | ✅ |
-| High-intent lead detection | ✅ |
-| Collect name, email, platform | ✅ |
-| Field validation before storing | ✅ |
-| Tool fires only after all fields collected | ✅ |
-| Memory across 5-6 conversation turns | ✅ |
-| WhatsApp integration plan | ✅ |
-| Clean code structure | ✅ |
-| README with architecture explanation | ✅ |
-
----
-
+| Language | Python 3.9+ |
+| LLM Provider | Groq (free) |
+| Model | LLaMA3-8b-8192 |
+| Intent Detection | LLM with constrained prompt |
+| RAG | Full-context retrieval |
+| State Management | Python dataclass + LeadStage enum |
+| WhatsApp | Twilio + Flask webhook |

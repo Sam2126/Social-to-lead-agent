@@ -1,0 +1,55 @@
+# AutoStream Knowledge Base
+
+## About AutoStream
+AutoStream is a SaaS platform that provides automated video editing tools for content creators. We help YouTubers, Instagram creators, and other social media influencers produce professional-quality videos at scale.
+
+## Pricing Plans
+
+### Basic Plan — $29/month
+- Up to 10 videos per month
+- 720p resolution output
+- Standard editing templates
+- Email support (response within 48 hours)
+- 1 user seat
+
+### Pro Plan — $79/month
+- Unlimited videos per month
+- 4K resolution output
+- AI-powered auto-captions (supports 20+ languages)
+- Priority 24/7 live support
+- Advanced analytics dashboard
+- 3 user seats
+- Custom branding / watermark removal
+
+## Company Policies
+
+### Refund Policy
+- Full refund available within 7 days of purchase
+- No refunds after the 7-day window
+- Refund requests must be submitted via email to billing@autostream.io
+
+### Support Policy
+- Basic Plan: Email-only support, 48-hour response time
+- Pro Plan: 24/7 live chat and phone support
+
+### Cancellation Policy
+- You can cancel your subscription at any time
+- Cancellation takes effect at the end of the current billing cycle
+- No partial refunds for unused months after the 7-day window
+
+## Frequently Asked Questions
+
+### Can I upgrade from Basic to Pro?
+Yes! You can upgrade at any time. You'll be charged the prorated difference for the remainder of your billing cycle.
+
+### What platforms does AutoStream support?
+AutoStream works with content for YouTube, Instagram Reels, TikTok, Facebook, and Twitter/X.
+
+### Is there a free trial?
+We offer a 7-day free trial on the Pro Plan. No credit card required.
+
+### How does AI captioning work?
+Our AI captions are generated automatically after your video is uploaded. They support 20+ languages and can be customized in font, size, and color.
+
+### What video formats are supported?
+We accept MP4, MOV, AVI, and MKV as input formats. Output is always MP4.
