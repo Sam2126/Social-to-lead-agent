@@ -236,6 +236,3 @@ ngrok http 5000
 
 ---
 
-## 👨‍💻 Author
-
-Built for the **ServiceHive × Inflx — ML Intern Assignment**
